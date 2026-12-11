@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Day for Beauty ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#fff0f8,#f0ddff,#ffffff);
+  color: #67345f;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 25px 15px;
+  background: linear-gradient(120deg,#efb4dc,#c7a2f5);
+  color: white;
+}
+
+h1 { font-size: 32px; }
+h2 { margin-bottom: 15px; }
+
+section {
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 25px 18px;
+  background: rgba(255,255,255,.85);
+  border-radius: 22px;
+  box-shadow: 0 5px 25px #b77bb533;
+}
+
+p {
+  line-height: 1.8;
+  margin: 12px 0;
+}
+
+button {
+  border: none;
+  background: linear-gradient(100deg,#e78cc9,#a77ce5);
+  color: white;
+  padding: 13px 22px;
+  margin: 8px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 5px 18px #bb80cc66;
+}
+
+input, textarea {
+  width: 90%;
+  max-width: 450px;
+  padding: 12px;
+  border: 1px solid #dba9d8;
+  border-radius: 12px;
+  margin: 10px;
+  font: inherit;
+}
+
+.gifts {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gift {
+  background: #fae0f2;
+  color: #a34d92;
+  border: 2px solid #e9b4df;
+  border-radius: 18px;
+  padding: 20px 12px;
+  width: 125px;
+  cursor: pointer;
+  font-size: 30px;
+}
+
+.gift span {
+  display: block;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.hidden { display: none; }
+
+#final {
+  background: linear-gradient(130deg,#e9b3df,#bca0ed);
+  color: white;
+}
+
+footer {
+  padding: 25px;
+  color: #a66c9e;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 7s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎀 A Special Day for Beauty 🎀</h1>
+  <p>Made with love by Sagar ❤️</p>
+</header>
+
+<section id="welcome">
+  <h2>Hey Beauty! 💗</h2>
+  <p>
+    Today is not just another day.
+    Someone has prepared something special for you.
+    Are you ready to discover it?
+  </p>
+  <button onclick="start()">Open Your Surprise ✨</button>
+</section>
+
+<section id="birthday">
+  <h2>🎂 Happy Birthday Beauty! 🎂</h2>
+  <h3>12 December 2026</h3>
+  <p id="countdown">Calculating...</p>
+</section>
+
+<section id="letter">
+  <h2>💌 A Little Letter For You</h2>
+  <p>
+    Dear Beauty,
+
+    On your special day, I want to remind you how
+    important your friendship is.
+
+    Life gives us many people, but only a few become
+    beautiful memories. I am genuinely grateful for
+    all the conversations, laughter, silly moments
+    and memories we share.
+
+    I hope your new year brings happiness, success,
+    confidence and countless beautiful moments.
+
+    Never stop being the wonderful person you are.
+    Keep smiling, keep dreaming and keep shining.
+
+    Thank you for being a special part of my life.
+
+    With lots of wishes,
+    Sagar ❤️
+  </p>
+</section>
+
+<section id="surprises">
+  <h2>🎁 Five Little Surprises</h2>
+  <p>Choose each gift to discover something special!</p>
+
+  <div class="gifts">
+    <button class="gift" onclick="openGift(0)">🎁<span>Gift 1</span></button>
+    <button class="gift" onclick="openGift(1)">🎀<span>Gift 2</span></button>
+    <button class="gift" onclick="openGift(2)">💝<span>Gift 3</span></button>
+    <button class="gift" onclick="openGift(3)">💌<span>Gift 4</span></button>
+    <button class="gift" onclick="openGift(4)">✨<span>Gift 5</span></button>
+  </div>
+
+  <p id="giftMessage">Your surprises are waiting...</p>
+</section>
+
+<section id="quiz">
+  <h2>🧠 How Well Do You Know Our Friendship?</h2>
+  <p>Answer these fun questions!</p>
+
+  <p>1. What is the best part of our friendship?</p>
+  <input id="q1" placeholder="Your answer...">
+
+  <p>2. Which memory would you like to repeat?</p>
+  <input id="q2" placeholder="Your answer...">
+
+  <p>3. Describe our friendship in one word.</p>
+  <input id="q3" placeholder="Your answer...">
+
+  <p>4. What should we do together next?</p>
+  <input id="q4" placeholder="Your answer...">
+
+  <p>5. What message would you give Sagar?</p>
+  <textarea id="q5" rows="3" placeholder="Write something special..."></textarea>
+
+  <button onclick="showAnswers()">Submit Answers 💗</button>
+  <p id="answerMessage"></p>
+</section>
+
+<section id="challenge">
+  <h2>🎮 Birthday Challenge</h2>
+  <p>Complete these three little missions:</p>
+  <p>🌸 Mission 1: Smile for 10 seconds.</p>
+  <p>💗 Mission 2: Think of one happy memory.</p>
+  <p>✨ Mission 3: Make one wish for your future.</p>
+  <button onclick="this.innerText='Challenge Completed! 🏆'">
+    I Accept!
+  </button>
+</section>
+
+<section id="final" class="hidden">
+  <h2>💜 One Last Surprise 💜</h2>
+  <h1>Happy Birthday Beauty!</h1>
+  <p>
+    Some people make ordinary days extraordinary.
+    Thank you for being one of those people.
+
+    May your life always be filled with happiness,
+    beautiful opportunities and unforgettable memories.
+
+    Never forget how special you are.
+
+    From Sagar, with lots of friendship and wishes. ❤️
+  </p>
+  <h1>🎂🎀✨</h1>
+</section>
+
+<section>
+  <h2>🌷 The End?</h2>
+  <p>Every beautiful friendship deserves beautiful memories.</p>
+  <button onclick="document.getElementById('final').classList.remove('hidden'); celebration();">
+    Reveal The Final Surprise ❤️
+  </button>
+</section>
+
+<footer>
+  Made with ❤️ by Sagar | For Beauty
+</footer>
+
+<script>
+
+function start() {
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("birthday").scrollIntoView({behavior:"smooth"});
+}
+
+const gifts = [
+  "🌸 You deserve all the happiness in the world!",
+  "😂 May your life be full of laughter and crazy memories!",
+  "💗 Your friendship is a beautiful gift.",
+  "💌 Never underestimate how special you are!",
+  "👑 Your biggest gift is a new year full of possibilities!"
+];
+
+function openGift(n) {
+  document.getElementById("giftMessage").innerText = gifts[n];
+}
+
+function showAnswers() {
+  const answers = ["q1","q2","q3","q4","q5"]
+    .map(id => document.getElementById(id).value.trim());
+
+  if (answers.some(a => !a)) {
+    document.getElementById("answerMessage").innerText =
+      "Please answer all five questions first! 💗";
+    return;
+  }
+
+  document.getElementById("answerMessage").innerText =
+    "Your answers are special! Thank you for sharing them. ❤️";
+}
+
+function countdown() {
+  const birthday = new Date("2026-12-12T00:00:00").getTime();
+  const now = new Date().getTime();
+  const difference = birthday - now;
+
+  if (difference <= 0) {
+    document.getElementById("countdown").innerText =
+      "IT'S YOUR SPECIAL DAY! HAPPY BIRTHDAY! 🎂";
+    return;
+  }
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor((difference % 86400000) / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
+
+  document.getElementById("countdown").innerText =
+    `${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`;
+}
+
+setInterval(countdown,1000);
+countdown();
+
+function celebration() {
+  for(let i=0;i<45;i++) {
+    const heart=document.createElement("div");
+    heart.innerText=["💗","💜","✨","🎉"][Math.floor(Math.random()*4)];
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*5)+"s";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+  }
+}
+
+</script>
+
+</body>
+</html>
